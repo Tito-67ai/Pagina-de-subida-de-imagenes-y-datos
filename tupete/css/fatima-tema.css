@@ -1,0 +1,302 @@
+/* ============================================================
+   TEMA INSTITUTO FÁTIMA para Bootstrap 5.3
+   - Marrón institucional, tarjetas, galería, pie de página
+   - Estilos de la página de Proyectos (formulario y grilla)
+   ============================================================ */
+
+:root {
+  --bs-primary: #502c2c;
+  --bs-primary-rgb: 80, 44, 44;
+  --bs-secondary: #6E3B3B;
+  --bs-secondary-rgb: 110, 59, 59;
+  --bs-link-color: #6E3B3B;
+  --bs-link-hover-color: #502c2c;
+  --bs-body-bg: #f4f4f4;
+  --bs-body-color: #000;
+  --fatima-oscuro: #502c2c;
+  --fatima-medio: #5e3434;
+  --fatima-claro: #6E3B3B;
+  --fondo-suave: #ecf0f1;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Botones en marrón institucional */
+.btn-primary,
+.btn-outline-primary {
+  --bs-btn-font-weight: 600;
+}
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--fatima-oscuro);
+  --bs-btn-border-color: var(--fatima-oscuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--fatima-claro);
+  --bs-btn-hover-border-color: var(--fatima-claro);
+  --bs-btn-active-bg: #432626;
+  --bs-btn-active-border-color: #3b2020;
+  --bs-btn-disabled-bg: var(--fatima-oscuro);
+  --bs-btn-disabled-border-color: var(--fatima-oscuro);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--fatima-oscuro);
+  --bs-btn-border-color: var(--fatima-oscuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--fatima-oscuro);
+  --bs-btn-hover-border-color: var(--fatima-oscuro);
+  --bs-btn-active-bg: var(--fatima-oscuro);
+  --bs-btn-active-border-color: var(--fatima-oscuro);
+}
+
+/* Encabezado superior */
+.cabecera {
+  background-color: var(--fatima-oscuro);
+  color: #fff;
+}
+.cabecera .logo {
+  width: 90px;
+  height: auto;
+}
+
+/* Barra de navegación */
+.navbar-fatima {
+  background-color: var(--fatima-medio);
+}
+.navbar-fatima .navbar-brand {
+  color: #fff;
+  font-weight: 600;
+}
+.navbar-fatima .navbar-brand:hover {
+  color: #fff;
+}
+.navbar-fatima .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: 0.25rem;
+}
+.navbar-fatima .nav-link:hover,
+.navbar-fatima .nav-link.active {
+  color: #fff;
+  background-color: var(--fatima-oscuro);
+}
+.navbar-fatima .navbar-text {
+  color: rgba(255, 255, 255, 0.9);
+}
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.15);
+}
+
+/* Secciones generales */
+.seccion {
+  padding: 50px 0;
+}
+.seccion-suave {
+  background-color: var(--fondo-suave);
+}
+.seccion-oscura {
+  background-color: #c7bdbd;
+}
+.seccion-titulo {
+  color: var(--fatima-oscuro);
+}
+.seccion-titulo::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--fatima-oscuro);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Tarjetas estáticas */
+.card-fatima {
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+  border-radius: 0.5rem;
+  height: 100%;
+}
+.card-fatima .card-title {
+  color: var(--fatima-oscuro);
+}
+
+/* Galería de imágenes */
+.galeria-fila img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+.galeria-fila img:hover {
+  transform: scale(1.03);
+}
+
+/* Galería dinámica */
+.lista-galeria .col-foto {
+  position: relative;
+}
+.col-foto figure {
+  position: relative;
+}
+.col-foto figcaption {
+  color: #444;
+}
+.foto-fecha {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #777;
+}
+.sin-fotos {
+  width: 100%;
+  color: #555;
+  font-style: italic;
+}
+
+/* Pie de página */
+.pie {
+  background-color: var(--fatima-claro);
+  color: #fff;
+  margin-top: auto;
+}
+.pie a {
+  color: #fff;
+  text-decoration: none;
+}
+.pie a:hover {
+  text-decoration: underline;
+}
+.pie hr {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+.contenedor-login {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+}
+.caja-login {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.12);
+  max-width: 420px;
+  width: 100%;
+  padding: 35px;
+}
+.caja-login .form-floating label {
+  color: #502c2c;
+}
+
+/* ============================================================
+   PROYECTOS (grilla dinámica + formulario admin)
+   ============================================================ */
+.lista-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+}
+.sin-proyectos {
+  grid-column: 1 / -1;
+  color: #555;
+  font-style: italic;
+}
+
+.tarjeta-proyecto {
+  position: relative;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.tarjeta-proyecto:hover {
+  transform: translateY(-4px);
+}
+.tarjeta-proyecto > img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.tarjeta-cuerpo {
+  padding: 15px;
+  flex: 1;
+}
+.tarjeta-cuerpo h3 {
+  margin: 0 0 8px;
+  color: #502c2c;
+  font-size: 1.15rem;
+}
+.tarjeta-fecha {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: #777;
+}
+.tarjeta-datos {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #6E3B3B;
+}
+.tarjeta-descripcion {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.btn-borrar {
+  align-self: flex-start;
+  margin: 0 15px 15px;
+  background-color: #b3261e;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-borrar:hover {
+  background-color: #8f1e17;
+}
+
+/* Zona de administración */
+.zona-admin .formulario-proyecto {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 25px;
+}
+.zona-admin label {
+  font-weight: 600;
+  color: #502c2c;
+}
+
+#mensaje-subida {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.mensaje-ok {
+  color: #1b7a3d;
+}
+.mensaje-error {
+  color: #b3261e;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instituto Técnico Nuestra Señora de Fátima | Proyectos</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fatima-tema.css">
+</head>
+<body>
+
+  <!-- Cabecera -->
+  <header class="cabecera py-3">
+    <div class="container d-flex align-items-center">
+      <img src="ImagenesAudiosVideos/ESCUDO FATIMA (1).png" alt="Logo del Instituto" class="logo me-3">
+      <div class="flex-grow-1">
+        <h1 class="h4 mb-0">Instituto Técnico Nuestra Señora de Fátima</h1>
+      </div>
+      <img src="ImagenesAudiosVideos/logardo.jpg" alt="Logo adicional" class="d-none d-md-inline-block" width="120" height="60">
+    </div>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-fatima sticky-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatima.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaAcercaDelInstituto.html">Acerca del Instituto</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaTecnica.html">Técnica</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaBachiller.html">Bachiller</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaGaleria.html">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaEventos.html">Eventos</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaProyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Presentación -->
+  <section class="seccion seccion-suave">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-4">Subida y Visualización de Proyectos Escolares</h2>
+      <p class="text-center mx-auto mb-4" style="max-width: 900px;">
+        Este espacio está dedicado a los proyectos escolares realizados por nuestros estudiantes en el
+        marco de la Feria de Ciencias, Tecnología, y otras actividades académicas. Aquí los alumnos y
+        docentes podrán subir, consultar y compartir sus trabajos para inspirar a toda la comunidad educativa.
+      </p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card card-fatima">
+            <div class="card-body">
+              <h3 class="card-title">¿Quiénes pueden subir proyectos?</h3>
+              <p class="card-text mb-0">Alumnos de los distintos cursos, junto a sus docentes tutores, pueden cargar sus proyectos completando un formulario o entregando el material digital al preceptor o coordinador correspondiente. Se aceptan investigaciones, prototipos, experimentos, ensayos técnicos y presentaciones multimedia.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-fatima">
+            <div class="card-body">
+              <h3 class="card-title">Objetivo del Espacio</h3>
+              <p class="card-text mb-0">Fomentar la participación, el pensamiento crítico y el trabajo colaborativo mediante la exposición de proyectos significativos. Se busca también crear un archivo histórico digital accesible para futuras generaciones de estudiantes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de proyectos -->
+  <section class="seccion seccion-oscura">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-4">Galería de Proyectos Recientes</h2>
+      <div class="row g-3 galeria-fila mb-4">
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/2024-05-30.jpg" alt="Proyecto de Robótica"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/2024-05-13.jpg" alt="Feria de Ciencias - Stand de Biología"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/fatima1.jpg" alt="Alumnos presentando sus trabajos"></div>
+      </div>
+
+      <!-- Proyectos subidos desde la base de datos (Firebase) -->
+      <div id="lista-proyectos" class="lista-proyectos"></div>
+    </div>
+  </section>
+
+  <!-- Zona exclusiva de administradores: subir nuevos proyectos -->
+  <section class="seccion seccion-suave zona-admin" id="zona-admin" style="display:none">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-2">Subir nuevo proyecto</h2>
+      <p class="text-center mb-4">Como administrador podés publicar proyectos con imagen, nombre, fecha y descripción.</p>
+
+      <form id="form-proyecto" class="formulario-proyecto">
+        <div class="mb-3">
+          <label for="proyecto-nombre" class="form-label">Nombre del proyecto *</label>
+          <input type="text" class="form-control" id="proyecto-nombre" placeholder="Ej: Robot seguidor de línea" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="proyecto-fecha" class="form-label">Fecha</label>
+          <input type="date" class="form-control" id="proyecto-fecha">
+        </div>
+
+        <div class="mb-3">
+          <label for="proyecto-datos" class="form-label">Datos (curso, autores, etc.)</label>
+          <input type="text" class="form-control" id="proyecto-datos" placeholder="Ej: 6° TC - Juan Pérez, María Gómez">
+        </div>
+
+        <div class="mb-3">
+          <label for="proyecto-descripcion" class="form-label">Descripción *</label>
+          <textarea class="form-control" id="proyecto-descripcion" rows="4" placeholder="De qué trata el proyecto..." required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="proyecto-imagen" class="form-label">Imagen *</label>
+          <input type="file" class="form-control" id="proyecto-imagen" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar proyecto</button>
+        <p id="mensaje-subida" class="mb-0"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Eventos relacionados -->
+  <section class="seccion">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-4">Eventos Académicos Relacionados</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card card-fatima">
+            <div class="card-body">
+              <h3 class="card-title">Feria de Ciencias</h3>
+              <p class="card-text mb-0">Fecha: Todos los cursos están invitados a participar presentando trabajos de investigación o desarrollo tecnológico. Habrá jurado y premiación por categoría.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-fatima">
+            <div class="card-body">
+              <h3 class="card-title">Evento x</h3>
+              <p class="card-text mb-0">Descripción x</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="pie py-4">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Contacto</h3>
+          <p class="small mb-1">Dirección: Portela 2750, C1437 Cdad. Autónoma de Buenos Aires.</p>
+          <p class="small mb-1">Teléfono: 15 3120-8982</p>
+          <p class="small mb-0">Email: pabloleybovich@fatimarem.edu.ar</p>
+        </div>
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Redes</h3>
+          <p class="small mb-1"><i class="bi bi-facebook me-1"></i><a href="https://www.facebook.com/p/Instituto-T%C3%A9cnico-Superior-Ntra-Sra-De-F%C3%A1tima-100064168953539/">Facebook</a></p>
+          <p class="small mb-1"><i class="bi bi-instagram me-1"></i><a href="https://www.instagram.com/institutofatimasoldati/">Instagram</a></p>
+          <p class="small mb-1"><i class="bi bi-youtube me-1"></i><a href="https://youtube.com/@pabloleybovich4909?si=I4YQLr0v7zk3NeE-">YouTube</a></p>
+          <p class="small mb-0"><i class="bi bi-youtube me-1"></i><a href="https://www.youtube.com/@leybo1966">Canal Secundario</a></p>
+        </div>
+      </div>
+      <hr class="my-3 opacity-25">
+      <p class="small mb-0 text-center">&copy; Instituto Técnico Nuestra Señora de Fátima || Website by haruGMD.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase: login, base de datos y protección de la página -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/demo-firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/proyectos.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Instituto Fátima</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fatima-tema.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Cabecera -->
+  <header class="cabecera py-3">
+    <div class="container d-flex align-items-center">
+      <img src="ImagenesAudiosVideos/ESCUDO FATIMA (1).png" alt="Logo del Instituto" class="logo me-3">
+      <div class="flex-grow-1">
+        <h1 class="h4 mb-0">Instituto Técnico Nuestra Señora de Fátima</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main class="contenedor-login">
+    <div class="caja-login">
+      <h2 class="seccion-titulo text-center mb-3" id="titulo-formulario">Iniciar sesión</h2>
+      <p class="text-muted text-center mb-4" id="subtexto-formulario">Ingresá con tu cuenta para acceder al sitio.</p>
+
+      <!-- Aviso en modo demo (sin Firebase todavía) -->
+      <div id="alerta-demo" class="alert alert-warning d-none small">
+        <i class="bi bi-info-circle me-1"></i>Estás en <strong>modo demo</strong> (sin Firebase configurado).
+        Administrador de prueba: <strong id="demo-admin">admin@fatima.edu.ar</strong> / <strong>admin123</strong>
+      </div>
+
+      <div id="mensaje-error" class="alert alert-danger d-none" role="alert"></div>
+
+      <form id="form-login">
+        <div class="mb-3">
+          <label for="campo-email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="campo-email" placeholder="tu@email.com" required autocomplete="email">
+        </div>
+        <div class="mb-3">
+          <label for="campo-password" class="form-label">Contraseña</label>
+          <input type="password" class="form-control" id="campo-password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="btn-enviar" class="btn btn-primary w-100">Entrar</button>
+      </form>
+
+      <p class="text-center text-muted mt-3 mb-0">
+        <span id="texto-cambiar">¿No tenés cuenta?</span>
+        <a href="#" id="link-registrarse" class="fw-semibold">Registrate acá</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie py-3">
+    <p class="small mb-0 text-center">&copy; Instituto Técnico Nuestra Señora de Fátima || Website by haruGMD.</p>
+  </footer>
+
+  <!-- Bootstrap -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase: login y base de datos -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/demo-firebase.js"></script>
+
+  <script>
+    (function () {
+      let modoRegistro = false;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.firebase || firebase.apps.length === 0) {
+          mostrarError("Firebase no está cargado. Revisá los <script> del HTML.");
+          return;
+        }
+
+        const auth = firebase.auth();
+
+        // Si el CDN de Firebase está bloqueado o la config quedó en "PEGA_TU_...",
+        // demo-firebase.js activó el modo demo y se muestra el aviso
+        if (window.MODO_DEMO) {
+          const adminEmail = (typeof ADMIN_EMAILS !== "undefined" && ADMIN_EMAILS.length)
+            ? ADMIN_EMAILS[0] : "admin@fatima.edu.ar";
+          document.getElementById("demo-admin").textContent = adminEmail;
+          document.getElementById("alerta-demo").classList.remove("d-none");
+        }
+
+        // Si ya hay sesión, ir directo al inicio
+        auth.onAuthStateChanged(function (usuario) {
+          if (usuario) window.location.href = "InstitutoFatima.html";
+        });
+
+        document.getElementById("link-registrarse").addEventListener("click", function (e) {
+          e.preventDefault();
+          modoRegistro = !modoRegistro;
+          document.getElementById("titulo-formulario").textContent =
+            modoRegistro ? "Crear cuenta" : "Iniciar sesión";
+          document.getElementById("subtexto-formulario").textContent =
+            modoRegistro ? "Poné tu email y una contraseña para crear tu cuenta." : "Ingresá con tu cuenta para acceder al sitio.";
+          document.getElementById("btn-enviar").textContent =
+            modoRegistro ? "Registrarme" : "Entrar";
+          document.getElementById("texto-cambiar").textContent =
+            modoRegistro ? "¿Ya tenés cuenta?" : "¿No tenés cuenta?";
+          this.textContent = modoRegistro ? "Iniciá sesión" : "Registrate acá";
+          ocultarError();
+        });
+
+        document.getElementById("form-login").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("campo-email").value.trim();
+          const password = document.getElementById("campo-password").value;
+          const boton = document.getElementById("btn-enviar");
+
+          boton.disabled = true;
+          ocultarError();
+
+          const promesa = modoRegistro
+            ? auth.createUserWithEmailAndPassword(email, password)
+            : auth.signInWithEmailAndPassword(email, password);
+
+          promesa
+            .then(function () {
+              window.location.href = "InstitutoFatima.html";
+            })
+            .catch(function (error) {
+              mostrarError(traducirError(error.code || (error && error.message)));
+            })
+            .finally(function () {
+              boton.disabled = false;
+            });
+        });
+      });
+
+      function traducirError(codigo) {
+        switch (codigo) {
+          case "auth/invalid-email": return "El email no es válido.";
+          case "auth/user-not-found": return "No existe una cuenta con ese email.";
+          case "auth/wrong-password": return "La contraseña es incorrecta.";
+          case "auth/invalid-credential": return "Email o contraseña incorrectos.";
+          case "auth/email-already-in-use": return "Ya existe una cuenta con ese email.";
+          case "auth/weak-password": return "La contraseña debe tener al menos 6 caracteres.";
+          case "auth/too-many-requests": return "Demasiados intentos. Probá de nuevo más tarde.";
+          case "auth/network-request-failed": return "Error de conexión. Revisá tu internet.";
+          case "auth/configuration-not-found":
+            return "Firebase no está configurado: habilitá Email/Password en Authentication.";
+          default: return "Ocurrió un error (" + codigo + ").";
+        }
+      }
+
+      function mostrarError(texto) {
+        const el = document.getElementById("mensaje-error");
+        el.textContent = texto;
+        el.classList.remove("d-none");
+      }
+
+      function ocultarError() {
+        const el = document.getElementById("mensaje-error");
+        el.textContent = "";
+        el.classList.add("d-none");
+      }
+    })();
+  </script>
+
+</body>
+</html>

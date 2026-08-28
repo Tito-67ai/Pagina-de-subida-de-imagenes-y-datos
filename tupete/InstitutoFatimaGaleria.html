@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instituto Técnico Nuestra Señora de Fátima | Galería</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fatima-tema.css">
+</head>
+<body>
+
+  <!-- Cabecera -->
+  <header class="cabecera py-3">
+    <div class="container d-flex align-items-center">
+      <img src="ImagenesAudiosVideos/ESCUDO FATIMA (1).png" alt="Logo del Instituto" class="logo me-3">
+      <div class="flex-grow-1">
+        <h1 class="h4 mb-0">Instituto Técnico Nuestra Señora de Fátima</h1>
+      </div>
+      <img src="ImagenesAudiosVideos/logardo.jpg" alt="Logo adicional" class="d-none d-md-inline-block" width="120" height="60">
+    </div>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-fatima sticky-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatima.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaAcercaDelInstituto.html">Acerca del Instituto</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaTecnica.html">Técnica</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaBachiller.html">Bachiller</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaGaleria.html">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaEventos.html">Eventos</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaProyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Galería -->
+  <section class="seccion">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-4">Galería de Imágenes</h2>
+      <div class="row g-3 galeria-fila">
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/2024-05-30.jpg" alt="Imagen 1"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/2024-05-13.jpg" alt="Imagen 2"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/fatima1.jpg" alt="Imagen 3"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/20231013_180619.jpg" alt="Imagen 4"></div>
+        <div class="col-md-4"><img src="ImagenesAudiosVideos/20231013_180755.jpg" alt="Imagen 5"></div>
+      </div>
+
+      <hr class="my-5 opacity-25">
+
+      <!-- Fotos subidas desde la base de datos (Firebase) -->
+      <h3 class="seccion-titulo text-center mb-4">Fotos subidas</h3>
+      <div id="lista-galeria" class="row g-3 galeria-fila lista-galeria"></div>
+    </div>
+  </section>
+
+  <!-- Zona exclusiva de administradores: subir nuevas fotos -->
+  <section class="seccion seccion-suave zona-admin" id="zona-admin" style="display:none">
+    <div class="container">
+      <h2 class="seccion-titulo text-center mb-2">Subir foto a la galería</h2>
+      <p class="text-center mb-4">Como administrador podés publicar fotos con título y fecha.</p>
+
+      <form id="form-foto" class="formulario-proyecto">
+        <div class="mb-3">
+          <label for="foto-titulo" class="form-label">Título de la foto *</label>
+          <input type="text" class="form-control" id="foto-titulo" placeholder="Ej: Feria de Ciencias 2024" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="foto-fecha" class="form-label">Fecha</label>
+          <input type="date" class="form-control" id="foto-fecha">
+        </div>
+
+        <div class="mb-3">
+          <label for="foto-imagen" class="form-label">Imagen *</label>
+          <input type="file" class="form-control" id="foto-imagen" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Subir foto</button>
+        <p id="mensaje-subida" class="mb-0"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="pie py-4">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Contacto</h3>
+          <p class="small mb-1">Dirección: Portela 2750, C1437 Cdad. Autónoma de Buenos Aires.</p>
+          <p class="small mb-1">Teléfono: 15 3120-8982</p>
+          <p class="small mb-0">Email: pabloleybovich@fatimarem.edu.ar</p>
+        </div>
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Redes</h3>
+          <p class="small mb-1"><i class="bi bi-facebook me-1"></i><a href="https://www.facebook.com/p/Instituto-T%C3%A9cnico-Superior-Ntra-Sra-De-F%C3%A1tima-100064168953539/">Facebook</a></p>
+          <p class="small mb-1"><i class="bi bi-instagram me-1"></i><a href="https://www.instagram.com/institutofatimasoldati/">Instagram</a></p>
+          <p class="small mb-1"><i class="bi bi-youtube me-1"></i><a href="https://youtube.com/@pabloleybovich4909?si=I4YQLr0v7zk3NeE-">YouTube</a></p>
+          <p class="small mb-0"><i class="bi bi-youtube me-1"></i><a href="https://www.youtube.com/@leybo1966">Canal Secundario</a></p>
+        </div>
+      </div>
+      <hr class="my-3 opacity-25">
+      <p class="small mb-0 text-center">&copy; Instituto Técnico Nuestra Señora de Fátima || Website by New Gens.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase: login, base de datos y protección de la página -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/demo-firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/galeria.js"></script>
+
+</body>
+</html>
