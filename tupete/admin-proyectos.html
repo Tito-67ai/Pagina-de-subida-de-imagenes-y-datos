@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración de proyectos | Instituto Técnico Nuestra Señora de Fátima</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/fatima-tema.css">
+  <link rel="stylesheet" href="css/panel-admin.css">
+</head>
+<body>
+
+  <!-- Cabecera -->
+  <header class="cabecera py-3">
+    <div class="container d-flex align-items-center">
+      <img src="ImagenesAudiosVideos/ESCUDO FATIMA (1).png" alt="Logo del Instituto" class="logo me-3">
+      <div class="flex-grow-1">
+        <h1 class="h4 mb-0">Instituto Técnico Nuestra Señora de Fátima</h1>
+      </div>
+      <img src="ImagenesAudiosVideos/logardo.jpg" alt="Logo adicional" class="d-none d-md-inline-block" width="120" height="60">
+    </div>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-fatima sticky-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatima.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaAcercaDelInstituto.html">Acerca del Instituto</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaTecnica.html">Técnica</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaBachiller.html">Bachiller</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaGaleria.html">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="InstitutoFatimaEventos.html">Eventos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="InstitutoFatimaProyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Panel de administración -->
+  <section class="seccion">
+    <div class="container">
+
+      <!-- Aviso: la interfaz es de demostración, no es un panel seguro -->
+      <div class="panel-aviso mb-4">
+        <strong>Modo demostración.</strong> Este panel está en desarrollo y funciona con datos locales de
+        prueba, guardados en este navegador. <strong>No hay autenticación, ni base de datos, ni protección
+        real:</strong> cualquier persona que abra esta dirección puede ver y modificar todo. La seguridad
+        definitiva llegará con Firebase Authentication y las reglas de Firestore y Storage.
+      </div>
+
+      <div class="panel-envoltura">
+
+        <!-- Menú lateral -->
+        <aside class="panel-lateral">
+          <div class="panel-lateral-marca">
+            <img src="ImagenesAudiosVideos/ESCUDO FATIMA (1).png" alt="">
+            <div>
+              <div class="titulo">Administración</div>
+              <div class="subtitulo">Proyectos</div>
+            </div>
+          </div>
+          <nav class="panel-menu" id="panel-menu" aria-label="Secciones del panel">
+            <button type="button" data-vista="dashboard" class="activo"><i class="bi bi-speedometer2"></i> Dashboard</button>
+            <button type="button" data-vista="proyectos"><i class="bi bi-folder2-open"></i> Proyectos</button>
+            <button type="button" data-vista="anios"><i class="bi bi-calendar3"></i> Años</button>
+            <button type="button" data-vista="configuracion"><i class="bi bi-gear"></i> Configuración</button>
+          </nav>
+          <div class="panel-lateral-pie">
+            Datos locales de demostración<br>
+            <span id="info-almacenamiento">Sin conexión a Firebase</span>
+          </div>
+        </aside>
+
+        <!-- Contenido -->
+        <main class="panel-contenido">
+
+          <!-- ============================ DASHBOARD ============================ -->
+          <section id="vista-dashboard" class="panel-vista">
+            <div class="panel-cabecera">
+              <div>
+                <h2>Dashboard</h2>
+                <p>Resumen de los proyectos cargados en la demostración.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-ir="proyectos">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo proyecto
+              </button>
+            </div>
+
+            <div class="panel-kpis">
+              <div class="panel-kpi">
+                <span class="icono"><i class="bi bi-folder2-open"></i></span>
+                <div class="numero" id="kpi-total">0</div>
+                <div class="etiqueta">Proyectos totales</div>
+              </div>
+              <div class="panel-kpi">
+                <span class="icono"><i class="bi bi-eye"></i></span>
+                <div class="numero" id="kpi-publicados">0</div>
+                <div class="etiqueta">Publicados</div>
+              </div>
+              <div class="panel-kpi">
+                <span class="icono"><i class="bi bi-eye-slash"></i></span>
+                <div class="numero" id="kpi-borradores">0</div>
+                <div class="etiqueta">Borradores (ocultos)</div>
+              </div>
+              <div class="panel-kpi">
+                <span class="icono"><i class="bi bi-calendar3"></i></span>
+                <div class="numero" id="kpi-anios">0</div>
+                <div class="etiqueta">Años escolares</div>
+              </div>
+            </div>
+
+            <div class="panel-caja">
+              <h3>Últimos proyectos modificados</h3>
+              <div class="panel-recientes">
+                <ul id="lista-recientes"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ PROYECTOS ============================ -->
+          <section id="vista-proyectos" class="panel-vista" hidden>
+            <div class="panel-cabecera">
+              <div>
+                <h2>Proyectos</h2>
+                <p>Crear, editar, publicar u ocultar los proyectos de la demostración.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-nuevo">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo proyecto
+              </button>
+            </div>
+
+            <div class="panel-barra">
+              <div class="panel-buscador">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" id="buscador"
+                       placeholder="Buscar por título, curso, materia o integrante..."
+                       aria-label="Buscar proyectos">
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="chk-visitante">
+                <label class="form-check-label small" for="chk-visitante">Ver como visitante</label>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <div class="panel-filtros" id="filtro-anios" role="group" aria-label="Filtrar por año escolar"></div>
+              <div class="ms-auto">
+                <label class="visually-hidden" for="filtro-estado">Filtrar por estado</label>
+                <select class="form-select form-select-sm" id="filtro-estado" style="width:auto">
+                  <option value="todos">Todos los estados</option>
+                  <option value="publicado">Solo publicados</option>
+                  <option value="borrador">Solo borradores</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="panel-resultado" id="resultado-texto"></p>
+
+            <div class="panel-lista" id="lista-admin"></div>
+          </section>
+
+          <!-- ============================== AÑOS ============================== -->
+          <section id="vista-anios" class="panel-vista" hidden>
+            <div class="panel-cabecera">
+              <div>
+                <h2>Años escolares</h2>
+                <p>Los años se toman de los proyectos cargados: no hay una lista fija que mantener.</p>
+              </div>
+            </div>
+            <div class="panel-tabla">
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Año escolar</th>
+                      <th class="text-center">Proyectos</th>
+                      <th class="text-center">Publicados</th>
+                      <th class="text-center">Borradores</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-anios"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="panel-pista mt-3">
+              Para agregar un año nuevo alcanza con crear un proyecto con ese año en el formulario: el filtro
+              y esta tabla se actualizan solos. Más adelante, con Firebase, los años se podrán pedir a una
+              colección de configuración.
+            </p>
+          </section>
+
+          <!-- ========================= CONFIGURACIÓN ========================== -->
+          <section id="vista-configuracion" class="panel-vista" hidden>
+            <div class="panel-cabecera">
+              <div>
+                <h2>Configuración</h2>
+                <p>Estado de la demostración y tareas pendientes para conectar Firebase.</p>
+              </div>
+            </div>
+
+            <div class="panel-caja">
+              <h3>Datos de demostración</h3>
+              <p>
+                Los proyectos se guardan en el almacenamiento local de este navegador
+                (<code id="info-clave"></code>). Si se borran los datos del navegador o se abre la página en
+                otra computadora, no estarán disponibles: al recargar por primera vez se vuelven a cargar los
+                tres proyectos de ejemplo.
+              </p>
+              <button type="button" class="btn btn-outline-primary" id="btn-restaurar-demo">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Restaurar datos de prueba
+              </button>
+            </div>
+
+            <div class="panel-caja">
+              <h3>Imágenes</h3>
+              <p>
+                Las imágenes que se suben se reducen en el navegador antes de guardarse, porque el
+                almacenamiento local tiene un límite de tamaño. Ese mismo punto de la capa de datos
+                (<code>ProyectosDatos.comprimirImagen</code>) es el que después subirá el archivo a
+                <strong>Firebase Storage</strong> y devolverá la URL de la imagen.
+              </p>
+            </div>
+
+            <div class="panel-caja">
+              <h3>Qué falta para el panel definitivo</h3>
+              <ul class="panel-lista-check">
+                <li><i class="bi bi-circle-fill"></i> Firebase Authentication con usuarios administradores y
+                  verificación de permisos.</li>
+                <li><i class="bi bi-circle-fill"></i> Reglas de Firestore y Storage que impidan leer o
+                  escribir proyectos a quien no sea administrador.</li>
+                <li><i class="bi bi-circle-fill"></i> Reemplazar la capa de datos local por la versión con
+                  Firestore, sin tocar la interfaz.</li>
+                <li><i class="bi bi-circle-fill"></i> Subida real de imágenes y video a Storage.</li>
+                <li><i class="bi bi-circle-fill"></i> Historial de cambios y copia de seguridad.</li>
+              </ul>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="pie py-4">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Contacto</h3>
+          <p class="small mb-1">Dirección: Portela 2750, C1437 Cdad. Autónoma de Buenos Aires.</p>
+          <p class="small mb-1">Teléfono: 15 3120-8982</p>
+          <p class="small mb-0">Email: pabloleybovich@fatima.rem.edu.ar</p>
+        </div>
+        <div class="col-sm-6">
+          <h3 class="h6 text-uppercase">Redes</h3>
+          <p class="small mb-1"><i class="bi bi-facebook me-1"></i><a href="https://www.facebook.com/p/Instituto-T%C3%A9cnico-Superior-Ntra-Sra-De-F%C3%A1tima-100064168953539/">Facebook</a></p>
+          <p class="small mb-1"><i class="bi bi-instagram me-1"></i><a href="https://www.instagram.com/institutofatimasoldati/">Instagram</a></p>
+          <p class="small mb-1"><i class="bi bi-youtube me-1"></i><a href="https://youtube.com/@pabloleybovich4909?si=I4YQLr0v7zk3NeE-">YouTube</a></p>
+          <p class="small mb-0"><i class="bi bi-youtube me-1"></i><a href="https://www.youtube.com/@leybo1966">Canal Secundario</a></p>
+        </div>
+      </div>
+      <hr class="my-3 opacity-25">
+      <p class="small mb-0 text-center">&copy; Instituto Técnico Nuestra Señora de Fátima || Website by haruGMD.</p>
+    </div>
+  </footer>
+
+  <!-- Avisos flotantes -->
+  <div class="panel-avisos" id="avisos" aria-live="polite"></div>
+
+  <!-- ======================= MODAL: FORMULARIO DE PROYECTO ==================== -->
+  <div class="modal fade" id="modalProyecto" tabindex="-1" aria-labelledby="tituloModalProyecto" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="formProyecto" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="tituloModalProyecto">Nuevo proyecto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+            <input type="hidden" id="pry-id">
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="pry-titulo">Título del proyecto *</label>
+                <input type="text" class="form-control" id="pry-titulo" placeholder="Ej: Sistema de Biblioteca Digital">
+                <div class="invalid-feedback">Escribí un título para el proyecto.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="pry-anio">Año escolar *</label>
+                <select class="form-select" id="pry-anio"></select>
+                <input type="text" class="form-control mt-2 d-none" id="pry-anio-nuevo" placeholder="Ej: 2027-2028">
+                <div class="invalid-feedback">Elegí un año o escribí uno nuevo con el formato 2027-2028.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="pry-curso">Curso</label>
+                <input type="text" class="form-control" id="pry-curso" placeholder="Ej: 6° Técnico en Computación">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="pry-materia">Materia</label>
+                <input type="text" class="form-control" id="pry-materia" placeholder="Ej: Programación">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="pry-docente">Docente</label>
+                <input type="text" class="form-control" id="pry-docente" placeholder="Ej: Profesor de Programación">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="pry-integrantes">Integrantes</label>
+                <textarea class="form-control" id="pry-integrantes" rows="3"
+                          placeholder="Un integrante por línea o separados por coma"></textarea>
+                <div class="panel-pista">Un nombre por línea, o todos separados por coma.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="pry-breve">Descripción breve</label>
+                <textarea class="form-control" id="pry-breve" rows="2"
+                          placeholder="Texto corto que se ve en la tarjeta del proyecto"></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="pry-completa">Descripción completa</label>
+                <textarea class="form-control" id="pry-completa" rows="5"
+                          placeholder="Detalle del proyecto, objetivo, conclusión, etc."></textarea>
+              </div>
+            </div>
+
+            <div class="panel-seccion-form">
+              <h6>Imagen principal</h6>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="pry-imagen">Seleccionar imagen</label>
+                  <input type="file" class="form-control" id="pry-imagen" accept="image/*">
+                  <div class="panel-pista">Se reduce a 1280 px antes de guardarse (modo demo).</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="pry-imagen-prueba">O usar imagen de prueba</label>
+                  <select class="form-select" id="pry-imagen-prueba">
+                    <option value="">— Elegir una imagen de ejemplo —</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <div class="panel-preview-imagen" id="pry-imagen-preview"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary mt-2 d-none" id="pry-imagen-quitar">
+                    <i class="bi bi-x-lg me-1"></i>Quitar imagen
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-seccion-form">
+              <h6>Imágenes adicionales</h6>
+              <label class="form-label" for="pry-galeria">Seleccionar imágenes</label>
+              <input type="file" class="form-control" id="pry-galeria" accept="image/*" multiple>
+              <div class="panel-pista">Se pueden cargar varias. Se muestran en la vista previa del proyecto.</div>
+              <div class="panel-miniaturas" id="pry-galeria-lista"></div>
+            </div>
+
+            <div class="panel-seccion-form">
+              <h6>Enlaces y video (opcionales)</h6>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="pry-enlace">Enlace externo</label>
+                  <input type="url" class="form-control" id="pry-enlace" placeholder="https://…">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="pry-video">Video</label>
+                  <input type="url" class="form-control" id="pry-video" placeholder="YouTube: https://youtu.be/…">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer flex-wrap">
+            <p class="panel-pista me-auto" id="pista-guardado">El estado se define con el botón que uses al guardar.</p>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-outline-primary" id="btn-guardar-borrador">
+              <i class="bi bi-eye-slash me-1"></i>Guardar borrador
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-publicar">
+              <i class="bi bi-eye me-1"></i>Publicar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== MODAL: CONFIRMACIÓN ============================ -->
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="confirmar-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmar-titulo">Confirmar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="confirmar-mensaje"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmar-boton">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== MODAL: VISTA PREVIA ============================= -->
+  <div class="modal fade" id="modalVistaPrevia" tabindex="-1" aria-labelledby="tituloVistaPrevia" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloVistaPrevia">Vista previa del proyecto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="panel-pista mb-2">Así se verá el proyecto en la sección pública del sitio.</p>
+          <div class="vista-previa" id="vista-previa-cuerpo"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-primary" id="btn-editar-desde-vista">
+            <i class="bi bi-pencil me-1"></i>Editar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap -->
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Capa de datos de demostración (se reemplaza por Firebase más adelante) -->
+  <script src="js/datos-proyectos.js"></script>
+
+  <!-- Interfaz del panel -->
+  <script src="js/panel-admin.js"></script>
+
+</body>
+</html>

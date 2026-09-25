@@ -1,0 +1,50 @@
+====================================================
+REGLAS DE FIREBASE PARA EL SITIO DEL INSTITUTO
+====================================================
+Reemplazá admin@fatima.edu.ar por el email REAL de tu
+administrador (debe coincidir EXACTO con el email del
+usuario creado en Authentication y con el de
+js/firebase-config.js -> ADMIN_EMAILS).
+
+
+****************************************************
+1) REGLAS DE FIRESTORE DATABASE
+****************************************************
+Console -> Firestore Database -> pestaña "Rules":
+borrá todo lo que haya y pegá esto:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in ['admin@fatima.edu.ar'];
+    }
+  }
+}
+
+Publicar (botón "Publicar").
+
+Nota: las colecciones "proyectos" y "galeria" se crean
+solas la primera vez que subís algo. No hace falta
+crear índices manuales.
+
+
+****************************************************
+2) REGLAS DE STORAGE
+****************************************************
+Console -> Storage -> pestaña "Rules":
+borrá todo lo que haya y pegá esto:
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.auth.token.email in ['admin@fatima.edu.ar'];
+    }
+  }
+}
+
+Publicar.

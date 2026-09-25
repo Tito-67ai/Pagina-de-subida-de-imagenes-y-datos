@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Imagen de prueba del proyecto Maqueta de Centro de Comando">
+  <rect width="800" height="450" fill="#f4efe8"/>
+
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#b08d3f" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <g text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="400" y="80" font-size="30" font-weight="bold" fill="#502c2c" letter-spacing="2">IMAGEN DE PRUEBA</text>
+    <text x="400" y="112" font-size="18" fill="#6E3B3B">No es una foto real de un proyecto estudiantil</text>
+  </g>
+
+  <g>
+    <rect x="250" y="150" width="300" height="180" rx="12" fill="#ffffff" stroke="#502c2c" stroke-width="4"/>
+
+    <rect x="272" y="172" width="256" height="16" rx="8" fill="#502c2c"/>
+
+    <g fill="#6E3B3B">
+      <rect x="290" y="230" width="26" height="60" rx="4"/>
+      <rect x="332" y="206" width="26" height="84" rx="4"/>
+      <rect x="374" y="248" width="26" height="42" rx="4"/>
+    </g>
+    <g fill="#b08d3f">
+      <rect x="416" y="216" width="26" height="74" rx="4"/>
+      <rect x="458" y="190" width="26" height="100" rx="4"/>
+    </g>
+
+    <path d="M290 300 h206" stroke="#502c2c" stroke-width="3"/>
+    <path d="M290 214 l58 -34 l42 18 l34 -44 l62 26" fill="none" stroke="#b08d3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M340 330 v22 h120 v-22" fill="none" stroke="#502c2c" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="300" y="352" width="200" height="12" rx="6" fill="#502c2c"/>
+  </g>
+
+  <g text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="400" y="396" font-size="24" font-weight="bold" fill="#502c2c">Maqueta de Centro de Comando</text>
+    <text x="400" y="420" font-size="16" fill="#6E3B3B">2° Técnico en Gestión y Administración · Prácticas Profesionales · 2026-2027</text>
+  </g>
+</svg>

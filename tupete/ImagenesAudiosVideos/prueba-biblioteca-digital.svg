@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Imagen de prueba del proyecto Sistema de Biblioteca Digital">
+  <rect width="800" height="450" fill="#f4efe8"/>
+
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#b08d3f" stroke-width="3" stroke-dasharray="12 8"/>
+
+  <g text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="400" y="80" font-size="30" font-weight="bold" fill="#502c2c" letter-spacing="2">IMAGEN DE PRUEBA</text>
+    <text x="400" y="112" font-size="18" fill="#6E3B3B">No es una foto real de un proyecto estudiantil</text>
+  </g>
+
+  <g>
+    <rect x="250" y="140" width="300" height="180" rx="10" fill="#ffffff" stroke="#502c2c" stroke-width="4"/>
+    <rect x="268" y="158" width="264" height="144" fill="#eadfcc"/>
+    <rect x="284" y="176" width="90" height="10" rx="5" fill="#6E3B3B"/>
+    <rect x="284" y="198" width="180" height="10" rx="5" fill="#b08d3f"/>
+    <rect x="284" y="220" width="140" height="10" rx="5" fill="#b08d3f"/>
+    <rect x="284" y="242" width="200" height="10" rx="5" fill="#502c2c"/>
+    <rect x="284" y="264" width="110" height="10" rx="5" fill="#6E3B3B"/>
+    <rect x="365" y="320" width="70" height="16" fill="#502c2c"/>
+    <rect x="325" y="336" width="150" height="12" rx="6" fill="#502c2c"/>
+  </g>
+
+  <g text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="400" y="382" font-size="24" font-weight="bold" fill="#502c2c">Sistema de Biblioteca Digital</text>
+    <text x="400" y="408" font-size="16" fill="#6E3B3B">6° Técnico en Computación · Programación · 2025-2026</text>
+  </g>
+</svg>
